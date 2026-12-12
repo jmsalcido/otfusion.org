@@ -1,141 +1,114 @@
 import { type FormEvent, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useLocale } from '../../i18n/LocaleContext'
-import { SectionHeader } from '../common/SectionHeader'
+import { Icon } from '../common/Icon'
 
-type Status = 'idle' | 'submitting' | 'success'
 const contactWebhook = import.meta.env.VITE_CONTACT_WEBHOOK
 
-export const Contact = () => {
+export const Contact = ({ standalone = false }: { standalone?: boolean }) => {
   const { t } = useLocale()
-  const [status, setStatus] = useState<Status>('idle')
-  const [errorMessage, setErrorMessage] = useState<string | null>(null)
+  const { contact } = t
+  const { form } = contact
+  const Title = standalone ? 'h1' : 'h2'
+  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
+  const sending = status === 'submitting'
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    const formElement = event.currentTarget
-    if (!contactWebhook) {
-      setErrorMessage('Contact endpoint not configured.')
+    if (sending) return
+    const data = new FormData(event.currentTarget)
+    if (data.get('context')) {
+      setStatus('success')
       return
     }
-
-    const formData = new FormData(formElement)
-    if (formData.get('context')) {
-      // honeypot filled, likely bot
-      setStatus('success')
-      formElement.reset()
+    if (!contactWebhook) {
+      setStatus('error')
       return
     }
     const payload = {
-      full_name: formData.get('name')?.toString() ?? '',
-      email: formData.get('email')?.toString() ?? '',
-      focus: formData.get('purpose')?.toString() ?? '',
-      description: formData.get('message')?.toString() ?? ''
+      full_name: data.get('name'),
+      email: data.get('email'),
+      focus: data.get('purpose'),
+      description: data.get('message')
     }
-
     setStatus('submitting')
-    setErrorMessage(null)
-
     try {
       const response = await fetch(contactWebhook, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       })
-
-      if (!response.ok) {
-        throw new Error('Failed to send lead')
-      }
-
-      setStatus('success')
-      formElement.reset()
-    } catch (error) {
-      console.error(error)
-      setStatus('idle')
-      setErrorMessage('Unable to send message. Please try again shortly.')
+      setStatus(response.ok ? 'success' : 'error')
+    } catch {
+      setStatus('error')
     }
   }
-
-  const form = t.contact.form
-
   return (
-    <section id="contact" className="w-full px-4 py-20 sm:px-6 lg:px-0">
-      <div className="mx-auto max-w-4xl space-y-10">
-        <SectionHeader
-          label={t.contact.label}
-          title={t.contact.title}
-          description={t.contact.description}
-          align="center"
-        />
-        {status === 'success' ? (
-          <div className="card px-6 py-12 text-center">
-            <p className="label text-accent">{form.success}</p>
+    <section className="area" id="contact" tabIndex={-1}>
+      <div className="wrap split">
+        <div>
+          <hr aria-hidden="true" />
+          <Title>
+            {contact.title}
+            <em>.</em>
+          </Title>
+          <p>{contact.description}</p>
+          <div className="info">
+            <div>
+              <Icon name="clock" size={20} />
+              {contact.response}
+            </div>
+            <div>
+              <Icon name="chat" size={20} />
+              {contact.languages}
+            </div>
           </div>
+        </div>
+        {status === 'success' ? (
+          <p className="success" role="status">
+            {form.success}
+          </p>
         ) : (
-          <form
-            onSubmit={handleSubmit}
-            className="card px-6 py-10 sm:px-10"
-          >
-            <div className="grid gap-6 md:grid-cols-2">
-              <label className="caption">
+          <form onSubmit={handleSubmit} aria-busy={sending}>
+            <div className="pair">
+              <label>
                 {form.name}
-                <input
-                  type="text"
-                  name="name"
-                  required
-                  className="field mt-2 px-4 py-3"
-                />
+                <input name="name" autoComplete="name" required disabled={sending} />
               </label>
-              <label className="caption">
+              <label>
                 {form.email}
-                <input
-                  type="email"
-                  name="email"
-                  required
-                  className="field mt-2 px-4 py-3"
-                />
+                <input name="email" type="email" autoComplete="email" required disabled={sending} />
               </label>
             </div>
-            <label className="sr-only">
-              Context
-              <input type="text" name="context" tabIndex={-1} autoComplete="off" className="hidden" />
-            </label>
-            <label className="caption mt-6 block">
+            <input name="context" type="text" hidden tabIndex={-1} autoComplete="off" />
+            <label>
               {form.purposeLabel}
-              <select
-                name="purpose"
-                required
-                defaultValue=""
-                className="field mt-2 px-4 py-3"
-              >
-                <option value="" disabled hidden>
-                  —
-                </option>
-                {form.purposeOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
+              <span className="select">
+                <select name="purpose" defaultValue="" required disabled={sending}>
+                  <option value="" disabled>
+                    {form.purposePrompt}
                   </option>
-                ))}
-              </select>
+                  {form.purposeOptions.map((option, index) => (
+                    <option key={index} value={option}>
+                      {option}
+                    </option>
+                  ))}
+                </select>
+                <Icon name="down" />
+              </span>
             </label>
-            <label className="caption mt-6 block">
+            <label>
               {form.message}
-              <textarea
-                name="message"
-                rows={5}
-                required
-                className="field mt-2 px-4 py-3"
-              />
+              <textarea name="message" rows={4} required disabled={sending} />
             </label>
-            {errorMessage && (
-              <p className="mt-6 text-center text-sm text-[var(--accent-sand)]">{errorMessage}</p>
-            )}
-            <button
-              type="submit"
-              disabled={status === 'submitting'}
-              className="btn btn-primary mt-8 w-full disabled:opacity-70"
-            >
-              {status === 'submitting' ? 'Sending...' : form.submit}
-            </button>
+            {status === 'error' && <p role="alert">{form.error}</p>}
+            <div className="formfoot">
+              <button type="submit" className="action" disabled={sending}>
+                {sending ? form.sending : form.submit}
+                <Icon name="arrow" size={19} />
+              </button>
+              <Link to="/privacy-policy">{t.footer.privacy}</Link>
+            </div>
           </form>
         )}
       </div>

@@ -1,148 +1,127 @@
-import { useState } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { useEffect, useRef, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { useLocale } from '../../i18n/LocaleContext'
-import { rememberScrollSection, scrollToSection } from '../../lib/scrollToSection'
+import { useActiveSection } from '../../lib/scrollToSection'
+import { Icon } from '../common/Icon'
 
-const brandInitials = ['J', 'S']
+const Brand = () => (
+  <Link className="brand" to="/">
+    <svg viewBox="0 0 36 38" aria-hidden="true">
+      {/* Use the orange channel of the existing mark as its alpha on the blue header. */}
+      <defs>
+        <filter id="mark" colorInterpolationFilters="sRGB">
+          <feColorMatrix
+            type="matrix"
+            values="0 0 0 0 1  0 0 0 0 .51  0 0 0 0 .15  1.08 0 0 0 -.02"
+          />
+        </filter>
+      </defs>
+      <image
+        href="/otfusionnewlogo.png"
+        x="-12"
+        y="-11"
+        width="60"
+        height="60"
+        filter="url(#mark)"
+      />
+    </svg>
+    José M. Salcido
+  </Link>
+)
 
-export const Header = () => {
-  const [menuOpen, setMenuOpen] = useState(false)
-  const { t, locale, setLocale } = useLocale()
-  const location = useLocation()
-  const navigate = useNavigate()
-
-  const navItems = [
-    { id: 'home', label: t.nav.home, type: 'section' },
-    { id: 'expertise', label: t.nav.expertise, type: 'section' },
-    { id: 'ventures', label: t.nav.ventures, type: 'section' },
-    { id: 'timeline', label: t.nav.timeline, type: 'section' },
-    { id: 'indie-hack', label: t.nav.indieHack, type: 'route', path: '/indie-hack' },
-    { id: 'contact', label: t.nav.contact, type: 'route', path: '/contact' }
+export const Header = ({ newsletter = false }: { newsletter?: boolean }) => {
+  const { locale, setLocale, t } = useLocale()
+  const { pathname } = useLocation()
+  const home = pathname === '/' || pathname === '/index.html'
+  const active = useActiveSection(home ? 'main > section[id]' : '')
+  const [open, setOpen] = useState(false)
+  const toggle = useRef<HTMLButtonElement>(null)
+  const header = useRef<HTMLElement>(null)
+  const links = [
+    { to: '/', name: t.nav.home, id: 'home' },
+    { to: '/#expertise', name: t.nav.expertise, id: 'expertise' },
+    { to: '/#ventures', name: t.nav.ventures, id: 'ventures' },
+    { to: '/#timeline', name: t.nav.timeline, id: 'timeline' },
+    { to: '/indie-hack', name: t.nav.indieHack, id: 'indie-hack' },
+    { to: '/contact', name: t.nav.contact, id: 'contact' }
   ]
-
-  const handleNavigate = (item: (typeof navItems)[number]) => {
-    if (item.type === 'route' && item.path) {
-      navigate(item.path)
-      setMenuOpen(false)
-      return
+  useEffect(() => {
+    if (!open) return
+    const dismiss = (event: Event) => {
+      if (event.target instanceof Node && !header.current?.contains(event.target)) setOpen(false)
     }
-
-    if (location.pathname === '/') {
-      scrollToSection(item.id)
-    } else {
-      rememberScrollSection(item.id)
-      navigate('/')
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpen(false)
+        toggle.current?.focus()
+      }
     }
-
-    setMenuOpen(false)
-  }
-
+    document.addEventListener('pointerdown', dismiss)
+    document.addEventListener('focusin', dismiss)
+    document.addEventListener('keydown', escape)
+    return () => {
+      document.removeEventListener('pointerdown', dismiss)
+      document.removeEventListener('focusin', dismiss)
+      document.removeEventListener('keydown', escape)
+    }
+  }, [open])
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-[var(--border-subtle)] bg-[rgba(6,60,107,0.82)] backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <button
-          onClick={() => handleNavigate(navItems[0])}
-          className="font-display flex items-center gap-3 text-sm font-semibold tracking-[0.14em] text-[var(--text-primary)] transition-colors hover:text-[var(--accent-sand)]"
-        >
-          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-default)] bg-[rgba(17,77,138,0.72)] text-xs text-[var(--accent-sand)] shadow-[var(--shadow-inset)]">
-            {brandInitials.join('·')}
-          </span>
-          José M. Salcido
-        </button>
-
-        <nav className="hidden items-center gap-8 text-sm text-[var(--text-secondary)] md:flex">
-          {navItems.map((item) => (
+    <header ref={header}>
+      <a className="skip" href="#main">
+        {t.nav.skip}
+      </a>
+      <div className="wrap bar">
+        <Brand />
+        {newsletter && (
+          <Link className="back" to="/" aria-label={t.newsletter.backLink}>
+            <Icon name="back" size={16} />
+            {t.newsletter.backLink}
+          </Link>
+        )}
+        <div className="languages" role="group" aria-label={t.nav.language}>
+          {(['en', 'es'] as const).map((lang) => (
             <button
-              key={item.id}
-              onClick={() => handleNavigate(item)}
-              className="transition-colors hover:text-[var(--text-primary)]"
+              key={lang}
+              type="button"
+              lang={lang}
+              aria-pressed={locale === lang}
+              onClick={() => setLocale(lang)}
             >
-              {item.label}
+              {lang.toUpperCase()}
             </button>
           ))}
-          <div className="flex items-center rounded-full border border-[var(--border-default)] bg-[rgba(17,77,138,0.76)] text-xs font-semibold uppercase tracking-[0.14em] shadow-[var(--shadow-inset)]">
-            {(['en', 'es'] as const).map((option, index) => {
-              const isActive = locale === option
-              return (
-                <button
-                  key={option}
-                  onClick={() => setLocale(option)}
-                  className={`px-3 py-1 transition-colors first:rounded-l-full last:rounded-r-full ${
-                    isActive
-                      ? 'bg-[var(--primary)] text-[var(--text-main)]'
-                      : 'text-[var(--text-secondary)] hover:bg-[rgba(111,163,194,0.14)] hover:text-[var(--text-primary)]'
-                  }`}
-                  style={
-                    index === 1
-                      ? { borderLeft: '1px solid var(--border-subtle)' }
-                      : { borderRight: '1px solid var(--border-subtle)' }
-                  }
-                >
-                  {option.toUpperCase()}
-                </button>
-              )
-            })}
-          </div>
-        </nav>
-
-        <button
-          onClick={() => setMenuOpen((prev) => !prev)}
-          className="rounded-sm p-2 md:hidden"
-          aria-label="Toggle navigation"
-        >
-          <span className="sr-only">Toggle menu</span>
-          <div className="flex flex-col gap-1.5">
-            {[0, 1, 2].map((index) => (
-              <span
-                key={index}
-                className={`h-0.5 w-6 origin-center bg-[var(--text-primary)] transition-transform ${
-                  menuOpen && index === 0 ? 'translate-y-2 rotate-45' : ''
-                } ${menuOpen && index === 1 ? 'opacity-0' : ''} ${
-                  menuOpen && index === 2 ? '-translate-y-2 -rotate-45' : ''
-                }`}
-              />
-            ))}
-          </div>
-        </button>
-      </div>
-      {menuOpen && (
-        <div className="border-t border-[var(--border-subtle)] bg-[rgba(6,60,107,0.96)] px-4 py-4 md:hidden">
-          <div className="flex flex-col gap-3 text-sm text-[var(--text-secondary)]">
-            {navItems.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => handleNavigate(item)}
-                className="text-left transition-colors hover:text-[var(--text-primary)]"
-              >
-                {item.label}
-              </button>
-            ))}
-            <div className="inline-flex w-max items-center rounded-full border border-[var(--border-default)] bg-[rgba(17,77,138,0.76)] text-xs font-semibold uppercase tracking-[0.14em]">
-              {(['en', 'es'] as const).map((option, index) => {
-                const isActive = locale === option
+        </div>
+        {!newsletter && (
+          <>
+            <button
+              type="button"
+              ref={toggle}
+              className="menu"
+              aria-controls="navigation"
+              aria-label={t.nav.menu}
+              aria-expanded={open}
+              onClick={() => setOpen(!open)}
+            >
+              <Icon name={open ? 'close' : 'menu'} size={23} />
+            </button>
+            <nav id="navigation" className={open ? 'open' : ''} aria-label={t.nav.navigation}>
+              {links.map(({ id, to, name }) => {
+                const current = home ? active === id : pathname.replace(/\/$/, '') === to
                 return (
-                  <button
-                    key={option}
-                    onClick={() => setLocale(option)}
-                    className={`px-3 py-1 transition-colors first:rounded-l-full last:rounded-r-full ${
-                      isActive
-                        ? 'bg-[var(--primary)] text-[var(--text-main)]'
-                        : 'text-[var(--text-secondary)] hover:bg-[rgba(111,163,194,0.14)] hover:text-[var(--text-primary)]'
-                    }`}
-                    style={
-                      index === 1
-                        ? { borderLeft: '1px solid var(--border-subtle)' }
-                        : { borderRight: '1px solid var(--border-subtle)' }
-                    }
+                  <Link
+                    key={id}
+                    to={to}
+                    onClick={() => setOpen(false)}
+                    aria-current={current ? (home ? 'location' : 'page') : undefined}
                   >
-                    {option.toUpperCase()}
-                  </button>
+                    {name}
+                  </Link>
                 )
               })}
-            </div>
-          </div>
-        </div>
-      )}
+            </nav>
+          </>
+        )}
+      </div>
     </header>
   )
 }

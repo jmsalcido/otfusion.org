@@ -17,55 +17,40 @@ import { ContactPage } from './components/pages/ContactPage'
 import { PrivacyPolicy } from './components/pages/PrivacyPolicy'
 import { IndieHackPage } from './components/pages/IndieHackPage'
 import { applySeo } from './lib/seo'
-import { consumeRememberedScrollSection, scrollToSection } from './lib/scrollToSection'
-
-const HOME_IMAGE_URL =
-  'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80&sat=-100'
+import { road } from './lib/imagery'
+import { usePageScroll } from './lib/scrollToSection'
 
 const HomePage = () => {
-  const { locale } = useLocale()
-  const location = useLocation()
-
+  const { t, locale } = useLocale()
   useEffect(() => {
     applySeo({
-      title: 'OTFusion',
-      description: 'Escritura y criterio para pensar claro.',
+      title: `José M. Salcido | ${t.hero.title.join(' ')}`,
+      description: t.hero.subtitle,
+      image: road,
       url: 'https://www.otfusion.org/',
-      image: HOME_IMAGE_URL,
-      type: 'website',
       lang: locale
     })
-  }, [locale])
-
-  useEffect(() => {
-    const sectionId = consumeRememberedScrollSection() ?? location.hash.replace('#', '')
-    if (!sectionId) return
-
-    window.requestAnimationFrame(() => {
-      scrollToSection(sectionId)
-    })
-  }, [location.hash])
-
+  }, [locale, t])
   return (
-    <div className="page-shell">
-      <Header />
-      <main className="pt-16">
-        <Hero />
-        <Expertise />
-        <Ventures />
-        <Timeline />
-        <Newsletter />
-        <Contact />
-      </main>
-      <Footer />
-    </div>
+    <>
+      <Hero />
+      <Expertise />
+      <Ventures />
+      <Timeline />
+      <Newsletter />
+      <Contact />
+    </>
   )
 }
 
-function App() {
+function Site() {
+  const { pathname } = useLocation()
+  const newsletter = ['/carta-stoica', '/pensar-claro'].includes(pathname.replace(/\/$/, ''))
+  usePageScroll()
   return (
-    <BrowserRouter>
-      <LocaleProvider>
+    <>
+      <Header key={pathname} newsletter={newsletter} />
+      <main id="main" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/index.html" element={<HomePage />} />
@@ -77,9 +62,17 @@ function App() {
           <Route path="/indie-hack" element={<IndieHackPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
+      </main>
+      {!newsletter && <Footer />}
+    </>
+  )
+}
+export default function App() {
+  return (
+    <BrowserRouter>
+      <LocaleProvider>
+        <Site />
       </LocaleProvider>
     </BrowserRouter>
   )
 }
-
-export default App

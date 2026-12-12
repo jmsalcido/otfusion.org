@@ -1,170 +1,7 @@
 export type Locale = 'en' | 'es'
+export type Translation = typeof translations.en
 
-interface Metric {
-  value: string
-  label: string
-}
-
-interface ExpertiseItem {
-  title: string
-  body: string
-  highlights: string[]
-}
-
-interface VentureItem {
-  name: string
-  role: string
-  summary: string
-  tags: string[]
-  imageUrl?: string
-  link?: {
-    label: string
-    url: string
-  }
-}
-
-interface TimelineEntry {
-  period: string
-  role: string
-  org: string
-  detail: string
-}
-
-export interface Translation {
-  nav: {
-    home: string
-    expertise: string
-    ventures: string
-    timeline: string
-    indieHack: string
-    contact: string
-  }
-  hero: {
-    eyebrow: string
-    title: string
-    subtitle: string
-    highlight: string
-    primaryCta: string
-    secondaryCta: string
-    metrics: Metric[]
-  }
-  expertise: {
-    label: string
-    title: string
-    description: string
-    items: ExpertiseItem[]
-  }
-  ventures: {
-    label: string
-    title: string
-    description: string
-    items: VentureItem[]
-  }
-  timeline: {
-    label: string
-    title: string
-    description: string
-    entries: TimelineEntry[]
-  }
-  newsletter: {
-    label: string
-    title: string
-    description: string
-    placeholder: string
-    button: string
-    note: string
-    success: string
-  }
-  newsletterLanding: {
-    backLink: string
-    eyebrow: string
-    title: string
-    subtitle: string
-    highlights: string[]
-    quote: string
-    quoteAuthor: string
-    formTitle: string
-    formDescription: string
-  }
-  pensarClaroLanding: {
-    eyebrow: string
-    title: string
-    subtitle: string
-    highlights: string[]
-    subtleLine: string
-    ctaEyebrow: string
-    formTitle: string
-    formDescription: string
-    formPlaceholder: string
-    formButton: string
-    formFootnote: string
-  }
-  indieHack: {
-    label: string
-    title: string
-    description: string
-    summaryLabel: string
-    activeProjects: string
-    inactiveProjects: string
-    projectGroupLabel: string
-    loading: string
-    error: string
-    empty: string
-    emptyGroup: string
-    descriptionFallback: string
-    dateUnavailable: string
-    active: string
-    inactive: string
-    created: string
-    mmr: string
-    oneTime: string
-    visitProject: string
-    summary: {
-      projects: string
-      mmr: string
-      oneTime: string
-    }
-  }
-  contact: {
-    label: string
-    title: string
-    description: string
-    form: {
-      name: string
-      email: string
-      message: string
-      purposeLabel: string
-      purposeOptions: string[]
-      submit: string
-      success: string
-    }
-  }
-  footer: {
-    message: string
-    privacy: string
-  }
-  privacyPolicy: {
-    label: string
-    title: string
-    lastUpdated: string
-    intro: string
-    sections: {
-      title: string
-      body: string[]
-    }[]
-    contactTitle: string
-    contactBody: string
-  }
-  notFound: {
-    label: string
-    title: string
-    description: string
-    ctaHome: string
-    ctaNewsletter: string
-  }
-}
-
-export const translations: Record<Locale, Translation> = {
+export const translations = {
   en: {
     nav: {
       home: 'Home',
@@ -172,32 +9,27 @@ export const translations: Record<Locale, Translation> = {
       ventures: 'Ventures',
       timeline: 'Timeline',
       indieHack: 'Indie Hack',
-      contact: 'Contact'
+      contact: 'Contact',
+      menu: 'Menu',
+      navigation: 'Main navigation',
+      language: 'Language',
+      skip: 'Skip to content'
     },
     hero: {
-      eyebrow: 'Software Engineering & Entrepreneurship',
-      title: 'Technology for Ambitious Teams',
+      title: ['Engineering', 'leadership for', 'growing teams'],
       subtitle:
-        'I help founders, executives, and operators align product strategy, engineering systems, and human rituals so companies grow deliberately—not chaotically.',
-      highlight: 'Based in Hermosillo, MX, collaborating globally.',
+        'I help founders make architecture decisions, hire their first engineers, and coach new team leads.',
+      highlight: 'Working worldwide',
       primaryCta: 'Start a conversation',
-      secondaryCta: 'Join the newsletter',
-      metrics: [
-        { value: '10+', label: 'years collaborating with teams' },
-        { value: '4', label: 'ventures co-created' },
-        { value: '$50M+', label: 'combined product impact' }
-      ]
+      secondaryCta: 'Join the newsletter'
     },
     expertise: {
-      label: 'Expertise',
-      title: 'How I create momentum',
-      description:
-        'Hands-on leadership for engineering orgs, pragmatic venture advisory, and coaching for builders who value intentional progress.',
+      title: 'How I can help',
+      details: 'What we cover',
       items: [
         {
-          title: 'Fractional Engineering Leadership',
-          body:
-            'Embed leadership to align architecture, hiring, delivery, and operating cadence across your org.',
+          title: 'Fractional engineering leadership',
+          body: 'I join your team part-time to guide architecture, hiring, and delivery.',
           highlights: [
             'Org design & engineering rituals',
             'Architecture and systems audits',
@@ -205,9 +37,8 @@ export const translations: Record<Locale, Translation> = {
           ]
         },
         {
-          title: 'Startup & Venture Advisory',
-          body:
-            'Support founders through product strategy, GTM validation, hiring first teams, and securing sustainable growth.',
+          title: 'Startup advisory',
+          body: 'We test your product strategy, plan early hires, and prepare for investor questions.',
           highlights: [
             'Pre/post-seed technical diligence',
             'Hiring and leadership frameworks',
@@ -215,9 +46,8 @@ export const translations: Record<Locale, Translation> = {
           ]
         },
         {
-          title: 'Builder Coaching',
-          body:
-            '1:1 and small-cohort coaching for engineers and operators navigating new leadership challenges.',
+          title: 'Leadership coaching',
+          body: 'I coach engineers and operators moving into leadership, individually or in small groups.',
           highlights: [
             'Mentorship sessions rooted in stoic principles',
             'Career architecture & narrative practice',
@@ -227,18 +57,15 @@ export const translations: Record<Locale, Translation> = {
       ]
     },
     ventures: {
-      label: 'Ventures',
-      title: 'Entrepreneurial proof of work',
-      description:
-        'A sampling of ventures and collaborations that keep me close to the craft of building products, businesses, and communities.',
+      title: 'Selected ventures',
       items: [
         {
           name: 'Culto al Perro Café',
           role: 'Co-founder & roaster',
           summary:
-            'Neighborhood coffee project blending hospitality, craft roasting, and local culture to create a welcoming social space.',
-          tags: ['hospitality', 'operations', 'brand'],
-          imageUrl: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80&sat=-100',
+            'A neighborhood coffee shop and roastery built around local culture and hospitality.',
+          imageUrl:
+            'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80&sat=-100',
           link: {
             label: 'perro.cafe',
             url: 'https://perro.cafe'
@@ -247,10 +74,9 @@ export const translations: Record<Locale, Translation> = {
         {
           name: 'Taller Lobo y Osa',
           role: 'Partner engineer',
-          summary:
-            'Boutique software studio helping regional and international companies ship foundational products with modern tooling.',
-          tags: ['software', 'leadership', 'delivery'],
-          imageUrl: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=80&sat=-100',
+          summary: 'A software studio building products for regional and international companies.',
+          imageUrl:
+            'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=80&sat=-100',
           link: {
             label: 'loboyosa.com',
             url: 'https://loboyosa.com'
@@ -260,9 +86,9 @@ export const translations: Record<Locale, Translation> = {
           name: 'Juegathon',
           role: 'Founder',
           summary:
-            'Annual charity stream rallying the gaming community in Hermosillo to fund local initiatives.',
-          tags: ['community', 'nonprofit', 'production'],
-          imageUrl: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=80&sat=-100',
+            'An annual charity stream that brings gamers in Hermosillo together to fund local causes.',
+          imageUrl:
+            'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=80&sat=-100',
           link: {
             label: 'juegathon.com',
             url: 'https://juegathon.com'
@@ -272,9 +98,9 @@ export const translations: Record<Locale, Translation> = {
           name: 'Urban Glow',
           role: 'Manager',
           summary:
-            'Experimental AI-driven music project exploring the future of creative direction and audio production.',
-          tags: ['music', 'AI', 'strategy'],
-          imageUrl: 'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=900&q=80&sat=-100',
+            'An experimental music project exploring AI in creative direction and production.',
+          imageUrl:
+            'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=900&q=80&sat=-100',
           link: {
             label: 'Spotify',
             url: 'https://open.spotify.com/artist/0iudDTKgNaU5SU9VF6P9oz?si=KOiQm57hSJyS5EzXSx4-0g'
@@ -283,69 +109,64 @@ export const translations: Record<Locale, Translation> = {
       ]
     },
     timeline: {
-      label: 'Trajectory',
-      title: 'A timeline of impact',
+      title: 'Career timeline',
       description:
-        'Blending entrepreneurship, engineering leadership, and community building to keep perspective balanced.',
+        '10+ years working with teams across engineering, entrepreneurship, and community projects.',
       entries: [
         {
           period: 'Present',
           role: 'CEO & Business Partner',
           org: 'Culto al Perro Café and Taller Lobo y Osa',
           detail:
-            'Supporting scaling teams with org design, architecture reviews, and coaching grounded in stoic principles.'
+            'I advise growing teams on organizational design, review architecture, and coach team leads.'
         },
         {
           period: '2022 — 2025',
-          role: 'Senior Software Engineer and Founding Engineer',
+          role: 'Founding Engineer, then Senior Software Engineer',
           org: 'Probably Genetic',
           detail:
-            'Started as a Founding Engineer and grew into a Senior Software Engineer for a YC-Combinator-backed startup with the goal to find 2000+ patients with a rare genetic disorder and help them get a diagnosis.'
+            'I joined a startup backed by Y Combinator that aimed to help more than 2,000 people get a rare disease diagnosis.'
         },
         {
           period: '2020 — 2022',
           role: 'Founder & Barista',
           org: 'Culto al Perro Café',
           detail:
-            'Started a neighborhood coffee project blending hospitality, craft roasting, and local culture to create a welcoming social space.'
+            'I started a neighborhood coffee project that brought together roasting, hospitality, and local culture.'
         },
         {
           period: 'Earlier',
           role: 'Software Engineer',
           org: 'Various ventures',
-          detail:
-            'Worked as an engineer in various ventures, helping them ship products and grow their businesses.'
+          detail: 'I helped teams ship software and grow their businesses.'
         }
       ]
     },
     newsletter: {
-      label: 'Newsletter',
       title: 'Carta Stoica',
       description:
-        'Short essays on leadership, experiments from the field, and curated reading notes. Sent only when there is substance.',
+        'Short essays in Spanish on leadership, product decisions, and what I’m learning along the way.',
       placeholder: 'you@email.com',
-      button: 'Get letters',
-      note: 'No spam. Just thoughtful signal.',
-      success: 'Thank you. The next letter will find you soon.'
+      button: 'Subscribe',
+      note: 'Unsubscribe whenever you like.',
+      success: 'Thank you. The next letter will find you soon.',
+      error: 'I couldn’t add your email. Please try again in a moment.',
+      backLink: 'Back to site',
+      topics: 'Inside the letters'
     },
     newsletterLanding: {
-      backLink: 'Back to site',
-      eyebrow: 'Carta Stoica',
-      title: 'A quiet note on leadership, systems, and patience.',
+      title: 'Carta Stoica',
       subtitle:
-        'Brief essays in Spanish. Delivered only when there is something worth keeping.',
+        'I write short essays in Spanish about leadership, systems, and patience. I send a letter when I have something worth sharing.',
       highlights: [
         'Stoic framing for modern work',
         'Experiments from product and operations',
         'Short, practical prompts to think better'
       ],
       quote: 'We suffer more in imagination than in reality.',
-      quoteAuthor: 'Seneca',
-      formTitle: 'Join the newsletter',
-      formDescription: 'One email at a time. You can unsubscribe whenever you want.'
+      quoteAuthor: 'Seneca'
     },
     pensarClaroLanding: {
-      eyebrow: 'Pensar claro',
       title: 'Think clearly when the business weighs heavy',
       subtitle:
         'Short ideas about money, energy, and real decisions. For founders who already run payroll or are close to it.',
@@ -354,51 +175,45 @@ export const translations: Record<Locale, Translation> = {
         'Avoid expensive mistakes that repeat',
         'Bring order to the chaos without burning out'
       ],
-      subtleLine: 'Nothing motivational. No hype.',
-      ctaEyebrow: 'Newsletter',
-      formTitle: 'Join the list',
-      formDescription: 'One email at a time. You can leave whenever you want.',
-      formPlaceholder: 'you@email.com',
-      formButton: 'Receive letters',
-      formFootnote: 'No spam. Only useful signal.'
+      formButton: 'Receive letters'
     },
     indieHack: {
-      label: 'Indie Hack',
-      title: 'Project counter',
-      description:
-        'A live snapshot of the projects I am building, maintaining, and retiring as I keep experimenting in public.',
-      summaryLabel: 'Counter',
-      activeProjects: 'Active Projects',
-      inactiveProjects: 'Inactive Projects',
-      projectGroupLabel: 'Projects',
+      title: 'Indie projects',
+      description: 'Monthly recurring revenue (MRR) and one-time payments in US dollars.',
+      active: 'Active',
+      inactive: 'Inactive',
+      activeTotal: 'Total for active projects',
+      inactiveTotal: 'Total for inactive projects',
+      project: 'Project',
+      created: 'Created',
+      mrr: 'MRR',
+      oneTime: 'One-time',
       loading: 'Loading project data...',
       error: 'Project data is unavailable right now. Please try again shortly.',
+      retry: 'Try again',
       empty: 'No projects are available yet.',
       emptyGroup: 'No projects in this group.',
       descriptionFallback: 'No description available.',
+      untitled: 'Untitled project',
       dateUnavailable: 'Date unavailable',
-      active: 'Active',
-      inactive: 'Inactive',
-      created: 'Created',
-      mmr: 'MMR',
-      oneTime: 'One-time',
-      visitProject: 'Visit project',
-      summary: {
-        projects: 'projects',
-        mmr: 'MMR',
-        oneTime: 'One-time'
-      }
+      descriptions: {
+        'App for brewing coffee enthusiasts.': 'A brewing app for coffee enthusiasts.',
+        'App for aquarium enthusiasts to maintain their logs in a single place':
+          'A single logbook for aquarium keepers.',
+        'A small studio ledger app for indie teachers, salsa instructors, yoga teachers and other kind of pay-per-event or class':
+          'A ledger for instructors who charge by class or event.'
+      } as Record<string, string>
     },
     contact: {
-      label: 'Contact',
       title: 'Start a conversation',
-      description:
-        'Share a little context and I will reach out within two business days. English or Spanish is welcome.',
+      description: 'Tell me what you’re working on and where you could use a hand.',
+      response: 'I’ll reply within two business days.',
+      languages: 'Write in English or Spanish.',
       form: {
         name: 'Full name',
         email: 'Email address',
         message: 'How can I help?',
-        purposeLabel: 'Focus',
+        purposeLabel: 'Topic',
         purposeOptions: [
           'Advisory or coaching',
           'Fractional leadership',
@@ -407,15 +222,16 @@ export const translations: Record<Locale, Translation> = {
           'Other'
         ],
         submit: 'Send message',
-        success: 'Message received. I will respond shortly.'
+        success: 'Message received. I will respond shortly.',
+        purposePrompt: 'Choose a topic',
+        sending: 'Sending…',
+        error: 'Your message couldn’t be sent. Please try again in a moment.'
       }
     },
     footer: {
-      message: 'Technology built with intention.',
       privacy: 'Privacy Policy'
     },
     privacyPolicy: {
-      label: 'Privacy Policy',
       title: 'Privacy Policy',
       lastUpdated: 'Last updated: December 11, 2026',
       intro:
@@ -476,11 +292,11 @@ export const translations: Record<Locale, Translation> = {
       ],
       contactTitle: 'Contact',
       contactBody:
-        'For privacy questions or requests, use the contact form at otfusion.org/contact.'
+        'For privacy questions or requests, use the contact form at otfusion.org/contact.',
+      contents: 'On this page'
     },
     notFound: {
-      label: 'Off the map',
-      title: 'This page is lost in thought.',
+      title: 'Page not found',
       description:
         'Let’s get you back to steady ground. Return home or join Carta Stoica to keep up with new essays and experiments.',
       ctaHome: 'Return home',
@@ -494,32 +310,27 @@ export const translations: Record<Locale, Translation> = {
       ventures: 'Proyectos',
       timeline: 'Trayectoria',
       indieHack: 'Indie Hack',
-      contact: 'Contacto'
+      contact: 'Contacto',
+      menu: 'Menú',
+      navigation: 'Navegación principal',
+      language: 'Idioma',
+      skip: 'Saltar al contenido'
     },
     hero: {
-      eyebrow: 'Ingeniería de Software y Emprendimiento',
-      title: 'Tecnología para Equipos Ambiciosos',
+      title: ['Liderazgo de', 'ingeniería para', 'equipos en crecimiento'],
       subtitle:
-        'Ayudo a fundadores, ejecutivos y operadores a alinear estrategia de producto, sistemas de ingeniería y rituales humanos para que las empresas crezcan deliberadamente—no caóticamente.',
-      highlight: 'Con base en Hermosillo, MX, colaborando globalmente.',
+        'Ayudo a fundadores a tomar decisiones de arquitectura, contratar a sus primeros ingenieros y formar líderes de equipo.',
+      highlight: 'Colaborando en todo el mundo',
       primaryCta: 'Iniciar una conversación',
-      secondaryCta: 'Unirse al newsletter',
-      metrics: [
-        { value: '10+', label: 'años colaborando con equipos' },
-        { value: '4', label: 'proyectos co-creados' },
-        { value: '$50M+', label: 'impacto combinado en productos' }
-      ]
+      secondaryCta: 'Recibir la newsletter'
     },
     expertise: {
-      label: 'Experiencia',
-      title: 'Cómo creo impulso',
-      description:
-        'Liderazgo práctico para organizaciones de ingeniería, asesoría pragmática para ventures y coaching para constructores que valoran el progreso intencional.',
+      title: 'Cómo puedo ayudarte',
+      details: 'Qué trabajamos',
       items: [
         {
-          title: 'Liderazgo Fraccional de Ingeniería',
-          body:
-            'Inserción de liderazgo para alinear arquitectura, contratación, entrega y cadencia operativa en toda tu organización.',
+          title: 'Liderazgo fraccional de ingeniería',
+          body: 'Me integro a tu equipo a tiempo parcial para orientar la arquitectura, la contratación y las entregas.',
           highlights: [
             'Diseño organizacional y rituales de ingeniería',
             'Auditorías de arquitectura y sistemas',
@@ -527,9 +338,8 @@ export const translations: Record<Locale, Translation> = {
           ]
         },
         {
-          title: 'Asesoría para Startups y Ventures',
-          body:
-            'Apoyo a fundadores en estrategia de producto, validación de GTM, contratación de primeros equipos y crecimiento sostenible.',
+          title: 'Asesoría para startups',
+          body: 'Ponemos a prueba tu estrategia de producto y preparamos las primeras contrataciones y las conversaciones con inversionistas.',
           highlights: [
             'Diligencia técnica pre/post-seed',
             'Marcos de contratación y liderazgo',
@@ -537,9 +347,8 @@ export const translations: Record<Locale, Translation> = {
           ]
         },
         {
-          title: 'Coaching para Constructores',
-          body:
-            'Coaching 1:1 y en pequeñas cohortes para ingenieros y operadores que navegan nuevos desafíos de liderazgo.',
+          title: 'Coaching de liderazgo',
+          body: 'Acompaño a ingenieros y operadores que asumen roles de liderazgo, en sesiones individuales o grupos pequeños.',
           highlights: [
             'Sesiones de mentoría basadas en principios estoicos',
             'Arquitectura de carrera y práctica narrativa',
@@ -549,18 +358,15 @@ export const translations: Record<Locale, Translation> = {
       ]
     },
     ventures: {
-      label: 'Proyectos',
-      title: 'Prueba de trabajo emprendedora',
-      description:
-        'Una muestra de proyectos y colaboraciones que me mantienen cerca del oficio de construir productos, negocios y comunidades.',
+      title: 'Proyectos destacados',
       items: [
         {
           name: 'Culto al Perro Café',
           role: 'Co-fundador y tostador',
           summary:
             'Proyecto cafetero de barrio que combina hospitalidad, tostado artesanal y cultura local para crear un espacio social acogedor.',
-          tags: ['hospitalidad', 'operaciones', 'marca'],
-          imageUrl: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80&sat=-100',
+          imageUrl:
+            'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80&sat=-100',
           link: {
             label: 'perro.cafe',
             url: 'https://perro.cafe'
@@ -571,8 +377,8 @@ export const translations: Record<Locale, Translation> = {
           role: 'Ingeniero socio',
           summary:
             'Estudio boutique de software que ayuda a empresas regionales e internacionales a lanzar productos fundacionales con herramientas modernas.',
-          tags: ['software', 'liderazgo', 'entrega'],
-          imageUrl: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=80&sat=-100',
+          imageUrl:
+            'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=80&sat=-100',
           link: {
             label: 'loboyosa.com',
             url: 'https://loboyosa.com'
@@ -583,8 +389,8 @@ export const translations: Record<Locale, Translation> = {
           role: 'Fundador',
           summary:
             'Evento anual de caridad que convoca a la comunidad gamer de Hermosillo para financiar iniciativas locales.',
-          tags: ['comunidad', 'sin fines de lucro', 'producción'],
-          imageUrl: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=80&sat=-100',
+          imageUrl:
+            'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=80&sat=-100',
           link: {
             label: 'juegathon.com',
             url: 'https://juegathon.com'
@@ -595,8 +401,8 @@ export const translations: Record<Locale, Translation> = {
           role: 'Manager',
           summary:
             'Proyecto experimental de música impulsado por IA que explora el futuro de la dirección creativa y la producción de audio.',
-          tags: ['música', 'IA', 'estrategia'],
-          imageUrl: 'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=900&q=80&sat=-100',
+          imageUrl:
+            'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=900&q=80&sat=-100',
           link: {
             label: 'Spotify',
             url: 'https://open.spotify.com/artist/0iudDTKgNaU5SU9VF6P9oz?si=KOiQm57hSJyS5EzXSx4-0g'
@@ -605,24 +411,23 @@ export const translations: Record<Locale, Translation> = {
       ]
     },
     timeline: {
-      label: 'Trayectoria',
-      title: 'Una línea de tiempo de impacto',
+      title: 'Trayectoria',
       description:
-        'Combinando emprendimiento, liderazgo de ingeniería y construcción de comunidad para mantener la perspectiva equilibrada.',
+        'Más de 10 años colaborando con equipos de ingeniería, emprendimiento y proyectos comunitarios.',
       entries: [
         {
           period: 'Presente',
           role: 'CEO y Socio de Negocios',
           org: 'Culto al Perro Café y Taller Lobo y Osa',
           detail:
-            'Apoyando equipos en crecimiento con diseño organizacional, revisiones de arquitectura y coaching basado en principios estoicos.'
+            'Apoyo a equipos en crecimiento con diseño organizacional, revisiones de arquitectura y coaching para líderes.'
         },
         {
           period: '2022 — 2025',
-          role: 'Ingeniero de Software Senior e Ingeniero Fundador',
+          role: 'Ingeniero fundador y después ingeniero de software sénior',
           org: 'Probably Genetic',
           detail:
-            'Comencé como Ingeniero Fundador y crecí hasta ser Ingeniero de Software Senior para una startup respaldada por Y Combinator con el objetivo de encontrar más de 2000 pacientes con un trastorno genético raro y ayudarlos a obtener un diagnóstico.'
+            'Me sumé a una startup respaldada por Y Combinator cuya meta era ayudar a más de 2,000 personas a obtener un diagnóstico de enfermedad rara.'
         },
         {
           period: '2020 — 2022',
@@ -635,39 +440,35 @@ export const translations: Record<Locale, Translation> = {
           period: 'Anteriormente',
           role: 'Ingeniero de Software',
           org: 'Varios proyectos',
-          detail:
-            'Trabajé como ingeniero en varios proyectos, ayudándolos a lanzar productos y hacer crecer sus negocios.'
+          detail: 'Ayudé a equipos a lanzar productos de software y hacer crecer sus negocios.'
         }
       ]
     },
     newsletter: {
-      label: 'Newsletter',
       title: 'Carta Stoica',
       description:
-        'Ensayos breves sobre liderazgo, experimentos del campo y notas de lectura curadas. Enviado solo cuando hay sustancia.',
+        'Ensayos breves en español sobre liderazgo, decisiones de producto y lo que voy aprendiendo en el camino.',
       placeholder: 'tu@email.com',
-      button: 'Recibir cartas',
-      note: 'Sin spam. Solo señal reflexiva.',
-      success: 'Gracias. La próxima carta te encontrará pronto.'
+      button: 'Suscribirme',
+      note: 'Puedes cancelar cuando quieras.',
+      success: 'Gracias. La próxima carta te encontrará pronto.',
+      error: 'No pude registrar tu correo. Vuelve a intentarlo en un momento.',
+      backLink: 'Volver al sitio',
+      topics: 'En las cartas'
     },
     newsletterLanding: {
-      backLink: 'Volver al sitio',
-      eyebrow: 'Carta Stoica',
-      title: 'Una nota tranquila sobre liderazgo, sistemas y paciencia.',
+      title: 'Carta Stoica',
       subtitle:
-        'Ensayos breves en español. Solo cuando hay algo que vale la pena guardar.',
+        'Escribo ensayos breves sobre liderazgo, sistemas y paciencia. Envío una carta cuando tengo algo que vale la pena compartir.',
       highlights: [
         'Marco estoico para el trabajo moderno',
         'Experimentos de producto y operaciones',
         'Prompts cortos y prácticos para pensar mejor'
       ],
       quote: 'Sufrimos más en la imaginación que en la realidad.',
-      quoteAuthor: 'Séneca',
-      formTitle: 'Únete a la lista',
-      formDescription: 'Un correo a la vez. Puedes salir cuando quieras.'
+      quoteAuthor: 'Séneca'
     },
     pensarClaroLanding: {
-      eyebrow: 'Pensar claro',
       title: 'Pensar claro cuando el negocio pesa',
       subtitle:
         'Ideas cortas sobre dinero, energía y decisiones reales. Para founders que ya pagan nómina o están cerca de hacerlo.',
@@ -676,51 +477,47 @@ export const translations: Record<Locale, Translation> = {
         'Evitar errores caros que se repiten',
         'Ordenar el caos sin quemarte'
       ],
-      subtleLine: 'Nada motivacional. Nada de humo.',
-      ctaEyebrow: 'Newsletter',
-      formTitle: 'Únete a la lista',
-      formDescription: 'Un correo a la vez. Puedes salir cuando quieras.',
-      formPlaceholder: 'tu@email.com',
-      formButton: 'Recibir cartas',
-      formFootnote: 'Sin spam. Solo señal útil.'
+      formButton: 'Recibir cartas'
     },
     indieHack: {
-      label: 'Indie Hack',
-      title: 'Contador de proyectos',
+      title: 'Proyectos independientes',
       description:
-        'Una vista viva de los proyectos que estoy construyendo, manteniendo y cerrando mientras sigo experimentando en público.',
-      summaryLabel: 'Contador',
-      activeProjects: 'Proyectos activos',
-      inactiveProjects: 'Proyectos inactivos',
-      projectGroupLabel: 'Proyectos',
+        'Ingresos mensuales recurrentes (MRR) y pagos únicos en dólares estadounidenses.',
+      active: 'Activos',
+      inactive: 'Inactivos',
+      activeTotal: 'Total de proyectos activos',
+      inactiveTotal: 'Total de proyectos inactivos',
+      project: 'Proyecto',
+      created: 'Creado',
+      mrr: 'MRR',
+      oneTime: 'Pago único',
       loading: 'Cargando datos de proyectos...',
-      error: 'Los datos de proyectos no están disponibles por ahora. Intenta de nuevo en un momento.',
+      error:
+        'Los datos de proyectos no están disponibles por ahora. Intenta de nuevo en un momento.',
+      retry: 'Reintentar',
       empty: 'Todavía no hay proyectos disponibles.',
       emptyGroup: 'No hay proyectos en este grupo.',
       descriptionFallback: 'No hay descripción disponible.',
+      untitled: 'Proyecto sin título',
       dateUnavailable: 'Fecha no disponible',
-      active: 'Activo',
-      inactive: 'Inactivo',
-      created: 'Creado',
-      mmr: 'MRR',
-      oneTime: 'Pago único',
-      visitProject: 'Visitar proyecto',
-      summary: {
-        projects: 'proyectos',
-        mmr: 'MRR',
-        oneTime: 'Pago único'
-      }
+      descriptions: {
+        'App for brewing coffee enthusiasts.': 'Una app para preparar café.',
+        'App for aquarium enthusiasts to maintain their logs in a single place':
+          'Una bitácora para acuaristas.',
+        'A small studio ledger app for indie teachers, salsa instructors, yoga teachers and other kind of pay-per-event or class':
+          'Un registro de ingresos para quienes cobran por clase o evento.'
+      } as Record<string, string>
     },
     contact: {
-      label: 'Contacto',
       title: 'Iniciar una conversación',
-      description:
-        'Comparte un poco de contexto y me pondré en contacto contigo en un plazo de dos días hábiles. El inglés o el español son bienvenidos.',
+      description: 'Cuéntame en qué estás trabajando y en qué te puedo ayudar.',
+      response: 'Te responderé en un plazo de dos días hábiles.',
+      languages: 'Escríbeme en inglés o español.',
       form: {
         name: 'Nombre completo',
         email: 'Dirección de correo electrónico',
         message: '¿Cómo puedo ayudar?',
-        purposeLabel: 'Enfoque',
+        purposeLabel: 'Tema',
         purposeOptions: [
           'Asesoría o coaching',
           'Liderazgo fraccional',
@@ -729,15 +526,16 @@ export const translations: Record<Locale, Translation> = {
           'Otro'
         ],
         submit: 'Enviar mensaje',
-        success: 'Mensaje recibido. Responderé pronto.'
+        success: 'Mensaje recibido. Responderé pronto.',
+        purposePrompt: 'Elige un tema',
+        sending: 'Enviando…',
+        error: 'No se pudo enviar tu mensaje. Vuelve a intentarlo en un momento.'
       }
     },
     footer: {
-      message: 'Tecnología construida con intención.',
       privacy: 'Política de privacidad'
     },
     privacyPolicy: {
-      label: 'Política de privacidad',
       title: 'Política de privacidad',
       lastUpdated: 'Última actualización: 11 de diciembre de 2026',
       intro:
@@ -798,15 +596,15 @@ export const translations: Record<Locale, Translation> = {
       ],
       contactTitle: 'Contacto',
       contactBody:
-        'Para preguntas o solicitudes de privacidad, usa el formulario de contacto en otfusion.org/contact.'
+        'Para preguntas o solicitudes de privacidad, usa el formulario de contacto en otfusion.org/contact.',
+      contents: 'En esta página'
     },
     notFound: {
-      label: 'Fuera del mapa',
-      title: 'Esta página se quedó pensando.',
+      title: 'Página no encontrada',
       description:
         'Regresemos al centro. Vuelve al inicio o súmate a Carta Stoica para recibir nuevos ensayos y experimentos.',
       ctaHome: 'Volver al inicio',
       ctaNewsletter: 'Ir a Carta Stoica'
     }
   }
-}
+} satisfies Record<Locale, unknown>
