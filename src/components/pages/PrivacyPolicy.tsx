@@ -15,7 +15,7 @@ export const PrivacyPolicy = () => {
     applySeo({
       title: `${t.privacyPolicy.title} | José M. Salcido`,
       description:
-        'Privacy policy for OTFusion, including contact forms, newsletter subscriptions, analytics, and data choices.',
+        'Privacy policy for OTFusion and the ReefKeeper app, including contact forms, newsletter subscriptions, analytics, feature requests, and data choices.',
       url: 'https://www.otfusion.org/privacy-policy',
       image: PRIVACY_IMAGE_URL,
       type: 'website',
