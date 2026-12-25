@@ -233,7 +233,7 @@ export const translations = {
     },
     privacyPolicy: {
       title: 'Privacy Policy',
-      lastUpdated: 'Last updated: December 11, 2026',
+      lastUpdated: 'Last updated: December 25, 2026',
       intro:
         'This policy explains how OTFusion collects, uses, and protects information when you visit this website, subscribe to the newsletter, contact José M. Salcido, or use the ReefKeeper app.',
       sections: [
@@ -277,7 +277,9 @@ export const translations = {
           title: 'ReefKeeper app',
           body: [
             'ReefKeeper is offline-first. Your tanks, readings, tasks, notes, and photos are stored on your device and are not uploaded to our servers.',
-            'The app sends anonymous usage analytics through TelemetryDeck, such as which features are used. These analytics never include tank names, task titles, notes, photos, exact readings, or other text you type.',
+            'iCloud Sync is optional and off until you turn it on. If you turn it on, a copy of your aquariums, readings, tasks, care history, doses, livestock records, notes, and photos is also stored in your private iCloud database so your other devices can show them. We cannot access that database. Apple processes the data under its own privacy policy.',
+            'You can turn iCloud Sync off at any time, which leaves the data on your devices and in iCloud. To remove the iCloud copy, choose Delete iCloud Data in the iCloud Sync settings.',
+            'The app sends anonymous usage analytics through TelemetryDeck, such as which features are used. If you use iCloud Sync or the Mac app, they may also include whether sync was turned on or off, whether it finished or failed, approximate record counts and duration, and which chart overlays were used. These analytics never include tank names, task titles, notes, photos, exact readings, or other text you type.',
             'Purchases are processed by Apple. RevenueCat is used to confirm your ReefKeeper Pro status and assigns an anonymous app user ID.',
             'If you are a Pro member and send a feature request, the app sends your request title, description, and category, your email address if you choose to add it, and technical details (app version, iOS version, device model, language and region, Pro plan type, and your RevenueCat app user ID). Requests are received by our own server and stored in a private Google Sheet. They are used only to plan new features and, if you added an email, to reply to you.',
             'To delete a feature request you sent, contact us using the form on this site.'
@@ -537,7 +539,7 @@ export const translations = {
     },
     privacyPolicy: {
       title: 'Política de privacidad',
-      lastUpdated: 'Última actualización: 11 de diciembre de 2026',
+      lastUpdated: 'Última actualización: 25 de diciembre de 2026',
       intro:
         'Esta política explica cómo OTFusion recopila, usa y protege información cuando visitas este sitio web, te suscribes al newsletter, contactas a José M. Salcido o usas la app ReefKeeper.',
       sections: [
@@ -581,7 +583,9 @@ export const translations = {
           title: 'App ReefKeeper',
           body: [
             'ReefKeeper funciona sin conexión. Tus acuarios, mediciones, tareas, notas y fotos se guardan en tu dispositivo y no se suben a nuestros servidores.',
-            'La app envía analítica de uso anónima mediante TelemetryDeck, por ejemplo qué funciones se usan. Esta analítica nunca incluye nombres de acuarios, títulos de tareas, notas, fotos, mediciones exactas ni otro texto que escribas.',
+            'iCloud Sync es opcional y está desactivado hasta que lo actives. Si lo activas, también se guarda una copia de tus acuarios, mediciones, tareas, historial de cuidados, dosis, registros de animales, notas y fotos en tu base de datos privada de iCloud para que tus otros dispositivos puedan mostrarlos. No podemos acceder a esa base de datos. Apple procesa los datos según su propia política de privacidad.',
+            'Puedes desactivar iCloud Sync en cualquier momento; los datos permanecen en tus dispositivos y en iCloud. Para eliminar la copia de iCloud, elige Delete iCloud Data en los ajustes de iCloud Sync.',
+            'La app envía analítica de uso anónima mediante TelemetryDeck, por ejemplo qué funciones se usan. Si usas iCloud Sync o la app para Mac, también puede incluir si la sincronización se activó o desactivó, si terminó o falló, la cantidad aproximada de registros y su duración, y qué capas de las gráficas se usaron. Esta analítica nunca incluye nombres de acuarios, títulos de tareas, notas, fotos, mediciones exactas ni otro texto que escribas.',
             'Las compras las procesa Apple. RevenueCat se usa para confirmar tu estado de ReefKeeper Pro y asigna un ID de usuario anónimo de la app.',
             'Si eres miembro Pro y envías una solicitud de función, la app envía el título, la descripción y la categoría de tu solicitud, tu correo electrónico si decides agregarlo, y datos técnicos (versión de la app, versión de iOS, modelo de dispositivo, idioma y región, tipo de plan Pro y tu ID de usuario de RevenueCat). Las solicitudes llegan a nuestro propio servidor y se guardan en una hoja de Google privada. Solo se usan para planear nuevas funciones y, si agregaste un correo, para responderte.',
             'Para eliminar una solicitud que enviaste, contáctanos usando el formulario de este sitio.'
