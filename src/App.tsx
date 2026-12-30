@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import './App.css'
+import { startAnalytics } from './lib/analytics'
 import { LocaleProvider, useLocale } from './i18n/LocaleContext'
 import { Header } from './components/layout/Header'
 import { Footer } from './components/layout/Footer'
@@ -68,6 +69,10 @@ function Site() {
   )
 }
 export default function App() {
+  useEffect(() => {
+    void startAnalytics()
+  }, [])
+
   return (
     <BrowserRouter>
       <LocaleProvider>

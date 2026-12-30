@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { usePostHog } from 'posthog-js/react'
+import { capture } from '../../lib/analytics'
 import { NewsletterLanding } from './NewsletterLanding'
 
 function trackingContext(): Record<string, string> {
@@ -16,17 +16,16 @@ function trackingContext(): Record<string, string> {
 }
 
 export const PensarClaroLanding = () => {
-  const posthog = usePostHog()
   const context = useRef<Record<string, string> | null>(null)
   useEffect(() => {
     if (context.current) return
     context.current = { ...trackingContext(), page: 'pensar-claro' }
-    posthog?.capture('signup_view', context.current)
-  }, [posthog])
+    void capture('signup_view', context.current)
+  }, [])
   return (
     <NewsletterLanding
       pensarClaro
-      onSuccess={() => posthog?.capture('signup_submit', context.current ?? undefined)}
+      onSuccess={() => void capture('signup_submit', context.current ?? undefined)}
     />
   )
 }
