@@ -8,7 +8,7 @@ export default defineConfig(({ command }) => ({
     alias: command === 'build' ? {
       'react-dom': 'preact/compat',
       'react/jsx-runtime': 'preact/jsx-runtime',
-      react: 'preact/compat',
+      react: '/src/lib/reactCompat.js',
     } : undefined,
   },
 }))
