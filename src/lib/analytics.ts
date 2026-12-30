@@ -2,9 +2,8 @@ async function loadAnalytics() {
   const key = import.meta.env.VITE_PUBLIC_POSTHOG_KEY
   if (!key) return
 
-  const { default: posthog } = await import('posthog-js')
-  posthog.init(key, { api_host: import.meta.env.VITE_PUBLIC_POSTHOG_HOST })
-  return posthog
+  const { initAnalytics } = await import('./posthog')
+  return initAnalytics(key)
 }
 
 let client: ReturnType<typeof loadAnalytics> | undefined
